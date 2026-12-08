@@ -82,9 +82,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .block-head .combo{font-size:clamp(46px,7vw,112px)}
 .block-head p{margin:0;max-width:40ch;color:var(--muted)}
 
-/* ---------- destaques: telas cheias empilhadas ---------- */
-.slide{position:sticky;top:0;height:100svh;min-height:580px;overflow:hidden;background:var(--bg)}
-.slide-in{position:absolute;inset:0;transform-origin:50% 40%;will-change:transform,filter;transform:scale(calc(1 - var(--cv,0) * .08));filter:brightness(calc(1 - var(--cv,0) * .7))}
+/* ---------- destaques: telas cheias em sequência ---------- */
+.slide{position:relative;height:100svh;min-height:580px;overflow:hidden;background:var(--bg)}
+.slide-in{position:absolute;inset:0;transform-origin:50% 40%;will-change:transform,filter;transform:scale(calc(1 - var(--cv,0) * .06));filter:brightness(calc(1 - var(--cv,0) * .55))}
 .slide .bgv{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(30px);opacity:.5}
 .slide .shade{position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(11,11,10,.6) 50%,rgba(11,11,10,.25) 100%)}
 .slide .grid{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);align-items:center;gap:clamp(24px,5vw,80px);padding:clamp(86px,12vh,120px) calc(var(--gr) + 60px) clamp(40px,7vh,72px) var(--gl);max-width:1600px;margin-inline:auto}
@@ -416,9 +416,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <figure><img src="img/hero.jpg" alt="Gabriel editando no notebook sentado na arquibancada" loading="lazy"></figure>
       <div>
         <h2 class="combo" id="about-h"><span class="a">Prazer,</span><span class="b">Gabriel</span></h2>
-        <p>Sou de Indaiatuba – SP e trabalho com captação e edição. Já gravei conferência, culto, show, podcast, feira e evento de empresa, e cada um pede um jeito diferente de contar.</p>
-        <p>Gosto de chegar cedo e entender o que o cliente quer guardar daquele dia.</p>
-        <p>Hoje faço aftermovies, same day edits, cortes de podcast, conteúdo para igrejas, vídeos para artistas e publicidade.</p>
+        <p>Sou de São Paulo e trabalho com captação, edição e transmissão ao vivo. Pela Gasales Creates, atendo empresas, eventos, igrejas e artistas.</p>
+        <p>Também faço parte de produções de produtoras como GIOH, VM Filmes, Big Wave, Organick e Soundtech, em projetos que vão de evento corporativo a conferência e show.</p>
+        <p>Acompanho o projeto do começo ao fim: entendo o que o cliente precisa, planejo a captação e entrego o vídeo pronto para onde ele vai ser visto, seja telão, Instagram ou YouTube.</p>
+        <p>Hoje faço aftermovies, same day edits, institucionais, cortes de podcast, conteúdo para igrejas e vídeos para artistas.</p>
       </div>
     </div>
   </section>
@@ -510,7 +511,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     w.querySelectorAll('[data-dir]').forEach(b => b.onclick = () => row.scrollBy({ left: +b.dataset.dir * row.clientWidth * .8, behavior: reduce ? 'auto' : 'smooth' }));
   });
 
-  // rolagem: foto da abertura cresce, telas se empilham
+  // rolagem: foto da abertura cresce, telas entram crescendo
   const intro = $('#intro'), ph = $('#introPhoto');
   const slides = $$('.slide'), inners = slides.map(s => s.querySelector('.slide-in'));
   const works = $('#works'), index = $('#index'), links = [...index.querySelectorAll('a')];
@@ -527,9 +528,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     }
     let active = 0;
     slides.forEach((s, i) => {
-      const top = works.offsetTop + i * s.offsetHeight;
-      if (!reduce) inners[i].style.setProperty('--cv', i === slides.length - 1 ? 0 : clamp((y - top) / s.offsetHeight).toFixed(3));
-      if (y >= top - vh * .5) active = i;
+      const t = s.getBoundingClientRect().top;
+      if (!reduce) inners[i].style.setProperty('--cv', clamp(t / vh).toFixed(3));
+      if (t <= vh * .5) active = i;
     });
     links.forEach((a, i) => a.classList.toggle('on', i === active));
     const r = works.getBoundingClientRect();
