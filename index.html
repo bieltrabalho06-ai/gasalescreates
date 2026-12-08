@@ -10,7 +10,8 @@
 <meta property="og:image" content="https://gasalescreates.com.br/img/og.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0b0b0a">
-<link rel="icon" href="img/logo.png">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/favicon.png">
 <style>html{scroll-behavior:smooth}body{margin:0}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -202,11 +203,29 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .lb-top .combo{font-size:clamp(26px,3vw,40px)}
 .lb-top .combo .b{font-size:.62em;margin-top:-.08em}
 .lb-close{background:none;border:0;cursor:pointer;font-weight:600;font-size:14px}
+.lb-stage{position:relative;min-height:0;display:grid;place-items:center}
+.lb-stage>[hidden]{display:none!important}
 .lb video{width:100%;height:100%;object-fit:contain;min-height:0}
+.lb-yt{width:min(100%,calc((100svh - 170px) * var(--ar,1.7778)));aspect-ratio:var(--ar,1.7778);max-height:100%;background:#000}
+.lb-yt iframe{width:100%;height:100%;border:0;display:block}
 .lb-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .lb-foot a{font-weight:600}
 
+/* ---------- faixa de logos ---------- */
+.logos{padding:clamp(90px,12vw,150px) 0 0;border-top:1px solid var(--line);margin-top:clamp(60px,8vw,110px)}
+.logos-head{padding:0 var(--gr) 40px var(--gl);max-width:1600px;margin-inline:auto}
+.logos-head .combo{font-size:clamp(40px,5.5vw,84px)}
+.marquee{display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:clamp(48px,6vw,96px);padding-right:clamp(48px,6vw,96px);flex:none;animation:mq 45s linear infinite}
+.marquee:hover ul{animation-play-state:paused}
+.marquee li{flex:none;display:grid;place-items:center;height:56px;opacity:.6;transition:opacity .25s}
+.marquee li:hover{opacity:1}
+.marquee img{height:var(--lh,40px);max-width:190px;width:auto;object-fit:contain;filter:grayscale(1) brightness(0) invert(1)}
+.marquee span{font-family:var(--head);font-weight:700;font-size:clamp(20px,2vw,28px);letter-spacing:-.03em;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-100%)}}
+
 @media (prefers-reduced-motion:reduce){
+  .marquee ul{animation:none;flex-wrap:wrap;justify-content:center}.marquee ul[aria-hidden]{display:none}
   .loader{display:none}
   .slide-in{transform:none!important;filter:none!important}
   .intro{height:auto}.intro-stick{position:relative}
@@ -254,161 +273,132 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <article class="slide" id="w-mundial"><div class="slide-in">
       <video class="bgv" data-src="media/mundial-loop.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><div class="shade"></div>
       <div class="grid"><div class="info">
-        <span class="num"><b>01</b> / 09</span>
+        <span class="num"><b>01</b> / 06</span>
         <h3 class="combo"><span class="a">Mundial Fogos</span><span class="b">Filme de Natal</span></h3>
         <p class="prod">Uma produção <b>Gasales Creates</b></p>
         <p class="desc">Filme de Natal da Mundial Fogos, gravado no Natal Mágiko do Hopi Hari.</p>
-        <button class="play" data-play="{&quot;title&quot;:&quot;Mundial Fogos&quot;,&quot;kind&quot;:&quot;Filme de Natal&quot;,&quot;prod&quot;:&quot;Gasales Creates&quot;,&quot;src&quot;:&quot;media/mundial-loop.mp4&quot;,&quot;full&quot;:null}"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M12 10l8 5-8 5z" fill="currentColor"/></svg>Assistir</button>
+        <button class="play" data-play="{&quot;title&quot;:&quot;Mundial Fogos&quot;,&quot;kind&quot;:&quot;Filme de Natal&quot;,&quot;prod&quot;:&quot;Gasales Creates&quot;,&quot;src&quot;:&quot;media/mundial-loop.mp4&quot;,&quot;full&quot;:null,&quot;yt&quot;:&quot;k82G2hoZMXA&quot;,&quot;sh&quot;:&quot;h&quot;}"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M12 10l8 5-8 5z" fill="currentColor"/></svg>Assistir</button>
       </div>
-      <div class="screen"><div class="fr h" data-play="{&quot;title&quot;:&quot;Mundial Fogos&quot;,&quot;kind&quot;:&quot;Filme de Natal&quot;,&quot;prod&quot;:&quot;Gasales Creates&quot;,&quot;src&quot;:&quot;media/mundial-loop.mp4&quot;,&quot;full&quot;:null}"><video data-src="media/mundial-loop.mp4" poster="media/mundial-poster.jpg" muted loop playsinline preload="none"></video></div></div></div>
+      <div class="screen"><div class="fr h" data-play="{&quot;title&quot;:&quot;Mundial Fogos&quot;,&quot;kind&quot;:&quot;Filme de Natal&quot;,&quot;prod&quot;:&quot;Gasales Creates&quot;,&quot;src&quot;:&quot;media/mundial-loop.mp4&quot;,&quot;full&quot;:null,&quot;yt&quot;:&quot;k82G2hoZMXA&quot;,&quot;sh&quot;:&quot;h&quot;}"><video data-src="media/mundial-loop.mp4" poster="media/mundial-poster.jpg" muted loop playsinline preload="none"></video></div></div></div>
     </div></article>
     <article class="slide" id="w-h7recap"><div class="slide-in">
       <video class="bgv" data-src="media/h7recap-loop.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><div class="shade"></div>
       <div class="grid"><div class="info">
-        <span class="num"><b>02</b> / 09</span>
+        <span class="num"><b>02</b> / 06</span>
         <h3 class="combo"><span class="a">H7 Run</span><span class="b">Aftermovie</span></h3>
         <p class="prod">Uma produção <b>Hangar 7</b></p>
         <p class="desc">Primeira edição da corrida de rua H7 Run. Captação, direção visual e edição do aftermovie oficial.</p>
-        <button class="play" data-play="{&quot;title&quot;:&quot;H7 Run&quot;,&quot;kind&quot;:&quot;Aftermovie&quot;,&quot;prod&quot;:&quot;Hangar 7&quot;,&quot;src&quot;:&quot;media/h7recap-loop.mp4&quot;,&quot;full&quot;:null}"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M12 10l8 5-8 5z" fill="currentColor"/></svg>Assistir</button>
+        <button class="play" data-play="{&quot;title&quot;:&quot;H7 Run&quot;,&quot;kind&quot;:&quot;Aftermovie&quot;,&quot;prod&quot;:&quot;Hangar 7&quot;,&quot;src&quot;:&quot;media/h7recap-loop.mp4&quot;,&quot;full&quot;:null,&quot;yt&quot;:null,&quot;sh&quot;:&quot;h&quot;}"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M12 10l8 5-8 5z" fill="currentColor"/></svg>Assistir</button>
       </div>
-      <div class="screen"><div class="fr h" data-play="{&quot;title&quot;:&quot;H7 Run&quot;,&quot;kind&quot;:&quot;Aftermovie&quot;,&quot;prod&quot;:&quot;Hangar 7&quot;,&quot;src&quot;:&quot;media/h7recap-loop.mp4&quot;,&quot;full&quot;:null}"><video data-src="media/h7recap-loop.mp4" poster="media/h7recap-poster.jpg" muted loop playsinline preload="none"></video></div></div></div>
-    </div></article>
-    <article class="slide" id="w-imev"><div class="slide-in">
-      <video class="bgv" data-src="media/imev-loop.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><div class="shade"></div>
-      <div class="grid"><div class="info">
-        <span class="num"><b>03</b> / 09</span>
-        <h3 class="combo"><span class="a">Recap IMEV 2025</span><span class="b">Same day</span></h3>
-        <p class="prod">Uma produção <b>Organick</b></p>
-        <p class="desc">Dois dias de imersão em vendas. O recap foi captado, editado e entregue no encerramento do próprio evento.</p>
-        <button class="play" data-play="{&quot;title&quot;:&quot;Recap IMEV 2025&quot;,&quot;kind&quot;:&quot;Same day&quot;,&quot;prod&quot;:&quot;Organick&quot;,&quot;src&quot;:&quot;media/imev-loop.mp4&quot;,&quot;full&quot;:&quot;https://bieltrabalho06.myportfolio.com/aula&quot;}"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M12 10l8 5-8 5z" fill="currentColor"/></svg>Assistir</button>
-      </div>
-      <div class="screen"><div class="fr h" data-play="{&quot;title&quot;:&quot;Recap IMEV 2025&quot;,&quot;kind&quot;:&quot;Same day&quot;,&quot;prod&quot;:&quot;Organick&quot;,&quot;src&quot;:&quot;media/imev-loop.mp4&quot;,&quot;full&quot;:&quot;https://bieltrabalho06.myportfolio.com/aula&quot;}"><video data-src="media/imev-loop.mp4" poster="media/imev-poster.jpg" muted loop playsinline preload="none"></video></div></div></div>
+      <div class="screen"><div class="fr h" data-play="{&quot;title&quot;:&quot;H7 Run&quot;,&quot;kind&quot;:&quot;Aftermovie&quot;,&quot;prod&quot;:&quot;Hangar 7&quot;,&quot;src&quot;:&quot;media/h7recap-loop.mp4&quot;,&quot;full&quot;:null,&quot;yt&quot;:null,&quot;sh&quot;:&quot;h&quot;}"><video data-src="media/h7recap-loop.mp4" poster="media/h7recap-poster.jpg" muted loop playsinline preload="none"></video></div></div></div>
     </div></article>
     <article class="slide" id="w-mosaico"><div class="slide-in">
       <video class="bgv" data-src="media/mosaico-loop.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><div class="shade"></div>
       <div class="grid"><div class="info">
-        <span class="num"><b>04</b> / 09</span>
+        <span class="num"><b>03</b> / 06</span>
         <h3 class="combo"><span class="a">Conferência Mosaico</span><span class="b">Recap de conferência</span></h3>
         <p class="prod">Uma produção <b>Hangar 7</b></p>
         <p class="desc">Os dois dias da conferência em um recap, com captação e legendas.</p>
-        <button class="play" data-play="{&quot;title&quot;:&quot;Conferência Mosaico&quot;,&quot;kind&quot;:&quot;Recap de conferência&quot;,&quot;prod&quot;:&quot;Hangar 7&quot;,&quot;src&quot;:&quot;media/mosaico-loop.mp4&quot;,&quot;full&quot;:&quot;https://bieltrabalho06.myportfolio.com/conferencia-mosaico&quot;}"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M12 10l8 5-8 5z" fill="currentColor"/></svg>Assistir</button>
+        <button class="play" data-play="{&quot;title&quot;:&quot;Conferência Mosaico&quot;,&quot;kind&quot;:&quot;Recap de conferência&quot;,&quot;prod&quot;:&quot;Hangar 7&quot;,&quot;src&quot;:&quot;media/mosaico-loop.mp4&quot;,&quot;full&quot;:&quot;https://bieltrabalho06.myportfolio.com/conferencia-mosaico&quot;,&quot;yt&quot;:null,&quot;sh&quot;:&quot;u&quot;}"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M12 10l8 5-8 5z" fill="currentColor"/></svg>Assistir</button>
       </div>
-      <div class="screen"><div class="fr u" data-play="{&quot;title&quot;:&quot;Conferência Mosaico&quot;,&quot;kind&quot;:&quot;Recap de conferência&quot;,&quot;prod&quot;:&quot;Hangar 7&quot;,&quot;src&quot;:&quot;media/mosaico-loop.mp4&quot;,&quot;full&quot;:&quot;https://bieltrabalho06.myportfolio.com/conferencia-mosaico&quot;}"><video data-src="media/mosaico-loop.mp4" poster="media/mosaico-poster.jpg" muted loop playsinline preload="none"></video></div></div></div>
+      <div class="screen"><div class="fr u" data-play="{&quot;title&quot;:&quot;Conferência Mosaico&quot;,&quot;kind&quot;:&quot;Recap de conferência&quot;,&quot;prod&quot;:&quot;Hangar 7&quot;,&quot;src&quot;:&quot;media/mosaico-loop.mp4&quot;,&quot;full&quot;:&quot;https://bieltrabalho06.myportfolio.com/conferencia-mosaico&quot;,&quot;yt&quot;:null,&quot;sh&quot;:&quot;u&quot;}"><video data-src="media/mosaico-loop.mp4" poster="media/mosaico-poster.jpg" muted loop playsinline preload="none"></video></div></div></div>
     </div></article>
     <article class="slide" id="w-zion"><div class="slide-in">
       <video class="bgv" data-src="media/zion-loop.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><div class="shade"></div>
       <div class="grid"><div class="info">
-        <span class="num"><b>05</b> / 09</span>
+        <span class="num"><b>04</b> / 06</span>
         <h3 class="combo"><span class="a">Inauguração Zion</span><span class="b">Inauguração</span></h3>
         <p class="prod">Uma produção <b>Gasales Creates</b></p>
         <p class="desc">Cobertura da inauguração da Zion.</p>
-        <button class="play" data-play="{&quot;title&quot;:&quot;Inauguração Zion&quot;,&quot;kind&quot;:&quot;Inauguração&quot;,&quot;prod&quot;:&quot;Gasales Creates&quot;,&quot;src&quot;:&quot;media/zion-loop.mp4&quot;,&quot;full&quot;:null}"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M12 10l8 5-8 5z" fill="currentColor"/></svg>Assistir</button>
+        <button class="play" data-play="{&quot;title&quot;:&quot;Inauguração Zion&quot;,&quot;kind&quot;:&quot;Inauguração&quot;,&quot;prod&quot;:&quot;Gasales Creates&quot;,&quot;src&quot;:&quot;media/zion-loop.mp4&quot;,&quot;full&quot;:null,&quot;yt&quot;:null,&quot;sh&quot;:&quot;h&quot;}"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M12 10l8 5-8 5z" fill="currentColor"/></svg>Assistir</button>
       </div>
-      <div class="screen"><div class="fr h" data-play="{&quot;title&quot;:&quot;Inauguração Zion&quot;,&quot;kind&quot;:&quot;Inauguração&quot;,&quot;prod&quot;:&quot;Gasales Creates&quot;,&quot;src&quot;:&quot;media/zion-loop.mp4&quot;,&quot;full&quot;:null}"><video data-src="media/zion-loop.mp4" poster="media/zion-poster.jpg" muted loop playsinline preload="none"></video></div></div></div>
+      <div class="screen"><div class="fr h" data-play="{&quot;title&quot;:&quot;Inauguração Zion&quot;,&quot;kind&quot;:&quot;Inauguração&quot;,&quot;prod&quot;:&quot;Gasales Creates&quot;,&quot;src&quot;:&quot;media/zion-loop.mp4&quot;,&quot;full&quot;:null,&quot;yt&quot;:null,&quot;sh&quot;:&quot;h&quot;}"><video data-src="media/zion-loop.mp4" poster="media/zion-poster.jpg" muted loop playsinline preload="none"></video></div></div></div>
     </div></article>
     <article class="slide" id="w-casais"><div class="slide-in">
       <video class="bgv" data-src="media/casais-loop.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><div class="shade"></div>
       <div class="grid"><div class="info">
-        <span class="num"><b>06</b> / 09</span>
+        <span class="num"><b>05</b> / 06</span>
         <h3 class="combo"><span class="a">Casais Experience</span><span class="b">Conteúdo para igrejas</span></h3>
         <p class="prod">Uma produção <b>Gasales Creates</b></p>
         <p class="desc">Encontro de casais registrado do começo ao fim.</p>
-        <button class="play" data-play="{&quot;title&quot;:&quot;Casais Experience&quot;,&quot;kind&quot;:&quot;Conteúdo para igrejas&quot;,&quot;prod&quot;:&quot;Gasales Creates&quot;,&quot;src&quot;:&quot;media/casais-loop.mp4&quot;,&quot;full&quot;:null}"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M12 10l8 5-8 5z" fill="currentColor"/></svg>Assistir</button>
+        <button class="play" data-play="{&quot;title&quot;:&quot;Casais Experience&quot;,&quot;kind&quot;:&quot;Conteúdo para igrejas&quot;,&quot;prod&quot;:&quot;Gasales Creates&quot;,&quot;src&quot;:&quot;media/casais-loop.mp4&quot;,&quot;full&quot;:null,&quot;yt&quot;:null,&quot;sh&quot;:&quot;h&quot;}"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M12 10l8 5-8 5z" fill="currentColor"/></svg>Assistir</button>
       </div>
-      <div class="screen"><div class="fr h" data-play="{&quot;title&quot;:&quot;Casais Experience&quot;,&quot;kind&quot;:&quot;Conteúdo para igrejas&quot;,&quot;prod&quot;:&quot;Gasales Creates&quot;,&quot;src&quot;:&quot;media/casais-loop.mp4&quot;,&quot;full&quot;:null}"><video data-src="media/casais-loop.mp4" poster="media/casais-poster.jpg" muted loop playsinline preload="none"></video></div></div></div>
+      <div class="screen"><div class="fr h" data-play="{&quot;title&quot;:&quot;Casais Experience&quot;,&quot;kind&quot;:&quot;Conteúdo para igrejas&quot;,&quot;prod&quot;:&quot;Gasales Creates&quot;,&quot;src&quot;:&quot;media/casais-loop.mp4&quot;,&quot;full&quot;:null,&quot;yt&quot;:null,&quot;sh&quot;:&quot;h&quot;}"><video data-src="media/casais-loop.mp4" poster="media/casais-poster.jpg" muted loop playsinline preload="none"></video></div></div></div>
     </div></article>
     <article class="slide" id="w-altalede"><div class="slide-in">
       <video class="bgv" data-src="media/altalede-loop.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><div class="shade"></div>
       <div class="grid"><div class="info">
-        <span class="num"><b>07</b> / 09</span>
+        <span class="num"><b>06</b> / 06</span>
         <h3 class="combo"><span class="a">Altalede Expo</span><span class="b">Feira e exposição</span></h3>
         <p class="prod">Uma produção <b>Gasales Creates</b></p>
         <p class="desc">Cobertura da Altalede Expo.</p>
-        <button class="play" data-play="{&quot;title&quot;:&quot;Altalede Expo&quot;,&quot;kind&quot;:&quot;Feira e exposição&quot;,&quot;prod&quot;:&quot;Gasales Creates&quot;,&quot;src&quot;:&quot;media/altalede-loop.mp4&quot;,&quot;full&quot;:null}"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M12 10l8 5-8 5z" fill="currentColor"/></svg>Assistir</button>
+        <button class="play" data-play="{&quot;title&quot;:&quot;Altalede Expo&quot;,&quot;kind&quot;:&quot;Feira e exposição&quot;,&quot;prod&quot;:&quot;Gasales Creates&quot;,&quot;src&quot;:&quot;media/altalede-loop.mp4&quot;,&quot;full&quot;:null,&quot;yt&quot;:null,&quot;sh&quot;:&quot;h&quot;}"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M12 10l8 5-8 5z" fill="currentColor"/></svg>Assistir</button>
       </div>
-      <div class="screen"><div class="fr h" data-play="{&quot;title&quot;:&quot;Altalede Expo&quot;,&quot;kind&quot;:&quot;Feira e exposição&quot;,&quot;prod&quot;:&quot;Gasales Creates&quot;,&quot;src&quot;:&quot;media/altalede-loop.mp4&quot;,&quot;full&quot;:null}"><video data-src="media/altalede-loop.mp4" poster="media/altalede-poster.jpg" muted loop playsinline preload="none"></video></div></div></div>
-    </div></article>
-    <article class="slide" id="w-send"><div class="slide-in">
-      <video class="bgv" data-src="media/send-loop.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><div class="shade"></div>
-      <div class="grid"><div class="info">
-        <span class="num"><b>08</b> / 09</span>
-        <h3 class="combo"><span class="a">The Send 2026</span><span class="b">Cobertura de evento</span></h3>
-        <p class="prod">Uma produção <b>Big Wave</b></p>
-        <p class="desc">Assistente de edição na cobertura do The Send, em Belo Horizonte.</p>
-        <button class="play" data-play="{&quot;title&quot;:&quot;The Send 2026&quot;,&quot;kind&quot;:&quot;Cobertura de evento&quot;,&quot;prod&quot;:&quot;Big Wave&quot;,&quot;src&quot;:&quot;media/send-loop.mp4&quot;,&quot;full&quot;:&quot;https://bieltrabalho06.myportfolio.com/the-send-2026&quot;}"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M12 10l8 5-8 5z" fill="currentColor"/></svg>Assistir</button>
-      </div>
-      <div class="screen"><div class="fr v" data-play="{&quot;title&quot;:&quot;The Send 2026&quot;,&quot;kind&quot;:&quot;Cobertura de evento&quot;,&quot;prod&quot;:&quot;Big Wave&quot;,&quot;src&quot;:&quot;media/send-loop.mp4&quot;,&quot;full&quot;:&quot;https://bieltrabalho06.myportfolio.com/the-send-2026&quot;}"><video data-src="media/send-loop.mp4" poster="media/send-poster.jpg" muted loop playsinline preload="none"></video></div></div></div>
-    </div></article>
-    <article class="slide" id="w-bild"><div class="slide-in">
-      <video class="bgv" data-src="media/bild-loop.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><div class="shade"></div>
-      <div class="grid"><div class="info">
-        <span class="num"><b>09</b> / 09</span>
-        <h3 class="combo"><span class="a">Bild Vitta Campinas</span><span class="b">Evento corporativo</span></h3>
-        <p class="prod">Uma produção <b>VM Filmes</b></p>
-        <p class="desc">Confraternização e prestação de contas da empresa.</p>
-        <button class="play" data-play="{&quot;title&quot;:&quot;Bild Vitta Campinas&quot;,&quot;kind&quot;:&quot;Evento corporativo&quot;,&quot;prod&quot;:&quot;VM Filmes&quot;,&quot;src&quot;:&quot;media/bild-loop.mp4&quot;,&quot;full&quot;:&quot;https://bieltrabalho06.myportfolio.com/bild-vitta-sorocaba&quot;}"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M12 10l8 5-8 5z" fill="currentColor"/></svg>Assistir</button>
-      </div>
-      <div class="screen"><div class="fr v" data-play="{&quot;title&quot;:&quot;Bild Vitta Campinas&quot;,&quot;kind&quot;:&quot;Evento corporativo&quot;,&quot;prod&quot;:&quot;VM Filmes&quot;,&quot;src&quot;:&quot;media/bild-loop.mp4&quot;,&quot;full&quot;:&quot;https://bieltrabalho06.myportfolio.com/bild-vitta-sorocaba&quot;}"><video data-src="media/bild-loop.mp4" poster="media/bild-poster.jpg" muted loop playsinline preload="none"></video></div></div></div>
+      <div class="screen"><div class="fr h" data-play="{&quot;title&quot;:&quot;Altalede Expo&quot;,&quot;kind&quot;:&quot;Feira e exposição&quot;,&quot;prod&quot;:&quot;Gasales Creates&quot;,&quot;src&quot;:&quot;media/altalede-loop.mp4&quot;,&quot;full&quot;:null,&quot;yt&quot;:null,&quot;sh&quot;:&quot;h&quot;}"><video data-src="media/altalede-loop.mp4" poster="media/altalede-poster.jpg" muted loop playsinline preload="none"></video></div></div></div>
     </div></article>
   </section>
 
   <nav class="index" id="index" aria-label="Índice dos destaques">
     <a href="#w-mundial"><span>Mundial Fogos</span><i></i></a>
     <a href="#w-h7recap"><span>H7 Run</span><i></i></a>
-    <a href="#w-imev"><span>Recap IMEV 2025</span><i></i></a>
     <a href="#w-mosaico"><span>Conferência Mosaico</span><i></i></a>
     <a href="#w-zion"><span>Inauguração Zion</span><i></i></a>
     <a href="#w-casais"><span>Casais Experience</span><i></i></a>
     <a href="#w-altalede"><span>Altalede Expo</span><i></i></a>
-    <a href="#w-send"><span>The Send 2026</span><i></i></a>
-    <a href="#w-bild"><span>Bild Vitta Campinas</span><i></i></a>
   </nav>
 
   <section class="block" id="corporativo" aria-label="Corporativo e publicidade">
     <div class="block-head"><h2 class="combo"><span class="a">Corporativo</span><span class="b">e publicidade</span></h2>
       <div class="row-nav"><button data-dir="-1" aria-label="Voltar">←</button><button data-dir="1" aria-label="Avançar">→</button></div></div>
     <div class="row-wrap"><div class="row">
-      <button class="card v" data-play="{&quot;title&quot;:&quot;CBM Express&quot;,&quot;kind&quot;:&quot;Corporativo&quot;,&quot;prod&quot;:&quot;GIOH&quot;,&quot;src&quot;:&quot;media/cbm-loop.mp4&quot;,&quot;full&quot;:null}"><span class="th"><img src="media/cbm-poster.jpg" alt="" loading="lazy"><video data-clip="media/cbm-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">CBM Express</span><span class="k">Corporativo</span><span class="p">Uma produção <b>GIOH</b></span></span></button>
-      <button class="card v" data-play="{&quot;title&quot;:&quot;D-Sun&quot;,&quot;kind&quot;:&quot;Corporativo&quot;,&quot;prod&quot;:&quot;GIOH&quot;,&quot;src&quot;:&quot;media/dsun-loop.mp4&quot;,&quot;full&quot;:null}"><span class="th"><img src="media/dsun-poster.jpg" alt="" loading="lazy"><video data-clip="media/dsun-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">D-Sun</span><span class="k">Corporativo</span><span class="p">Uma produção <b>GIOH</b></span></span></button>
-      <button class="card v" data-play="{&quot;title&quot;:&quot;Domus&quot;,&quot;kind&quot;:&quot;Corporativo&quot;,&quot;prod&quot;:&quot;Gasales Creates&quot;,&quot;src&quot;:&quot;media/domus-loop.mp4&quot;,&quot;full&quot;:null}"><span class="th"><img src="media/domus-poster.jpg" alt="" loading="lazy"><video data-clip="media/domus-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Domus</span><span class="k">Corporativo</span><span class="p">Uma produção <b>Gasales Creates</b></span></span></button>
-      <button class="card v" data-play="{&quot;title&quot;:&quot;Fernanda Algate&quot;,&quot;kind&quot;:&quot;Corporativo&quot;,&quot;prod&quot;:&quot;Gasales Creates&quot;,&quot;src&quot;:&quot;media/fernanda-loop.mp4&quot;,&quot;full&quot;:null}"><span class="th"><img src="media/fernanda-poster.jpg" alt="" loading="lazy"><video data-clip="media/fernanda-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Fernanda Algate</span><span class="k">Corporativo</span><span class="p">Uma produção <b>Gasales Creates</b></span></span></button>
-      <button class="card v" data-play="{&quot;title&quot;:&quot;Talk Isa Rezende&quot;,&quot;kind&quot;:&quot;Evento&quot;,&quot;prod&quot;:&quot;GIOH&quot;,&quot;src&quot;:&quot;media/isa-loop.mp4&quot;,&quot;full&quot;:null}"><span class="th"><img src="media/isa-poster.jpg" alt="" loading="lazy"><video data-clip="media/isa-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Talk Isa Rezende</span><span class="k">Evento</span><span class="p">Uma produção <b>GIOH</b></span></span></button>
-      <button class="card v" data-play="{&quot;title&quot;:&quot;Casas Bahia&quot;,&quot;kind&quot;:&quot;Publicidade&quot;,&quot;prod&quot;:&quot;VM Filmes&quot;,&quot;src&quot;:&quot;media/casas-loop.mp4&quot;,&quot;full&quot;:&quot;https://bieltrabalho06.myportfolio.com/camapnha-casas-bahia&quot;}"><span class="th"><img src="media/casas-poster.jpg" alt="" loading="lazy"><video data-clip="media/casas-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Casas Bahia</span><span class="k">Publicidade</span><span class="p">Uma produção <b>VM Filmes</b></span></span></button>
+      <button class="card v" data-play="{&quot;title&quot;:&quot;CBM Express&quot;,&quot;kind&quot;:&quot;Corporativo&quot;,&quot;prod&quot;:&quot;GIOH&quot;,&quot;src&quot;:&quot;media/cbm-loop.mp4&quot;,&quot;full&quot;:null,&quot;yt&quot;:null,&quot;sh&quot;:&quot;v&quot;}"><span class="th"><img src="media/cbm-poster.jpg" alt="" loading="lazy"><video data-clip="media/cbm-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">CBM Express</span><span class="k">Corporativo</span><span class="p">Uma produção <b>GIOH</b></span></span></button>
+      <button class="card v" data-play="{&quot;title&quot;:&quot;D-Sun&quot;,&quot;kind&quot;:&quot;Corporativo&quot;,&quot;prod&quot;:&quot;GIOH&quot;,&quot;src&quot;:&quot;media/dsun-loop.mp4&quot;,&quot;full&quot;:null,&quot;yt&quot;:null,&quot;sh&quot;:&quot;v&quot;}"><span class="th"><img src="media/dsun-poster.jpg" alt="" loading="lazy"><video data-clip="media/dsun-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">D-Sun</span><span class="k">Corporativo</span><span class="p">Uma produção <b>GIOH</b></span></span></button>
+      <button class="card v" data-play="{&quot;title&quot;:&quot;Domus&quot;,&quot;kind&quot;:&quot;Corporativo&quot;,&quot;prod&quot;:&quot;Gasales Creates&quot;,&quot;src&quot;:&quot;media/domus-loop.mp4&quot;,&quot;full&quot;:null,&quot;yt&quot;:null,&quot;sh&quot;:&quot;v&quot;}"><span class="th"><img src="media/domus-poster.jpg" alt="" loading="lazy"><video data-clip="media/domus-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Domus</span><span class="k">Corporativo</span><span class="p">Uma produção <b>Gasales Creates</b></span></span></button>
+      <button class="card v" data-play="{&quot;title&quot;:&quot;Fernanda Algate&quot;,&quot;kind&quot;:&quot;Corporativo&quot;,&quot;prod&quot;:&quot;Gasales Creates&quot;,&quot;src&quot;:&quot;media/fernanda-loop.mp4&quot;,&quot;full&quot;:null,&quot;yt&quot;:null,&quot;sh&quot;:&quot;v&quot;}"><span class="th"><img src="media/fernanda-poster.jpg" alt="" loading="lazy"><video data-clip="media/fernanda-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Fernanda Algate</span><span class="k">Corporativo</span><span class="p">Uma produção <b>Gasales Creates</b></span></span></button>
+      <button class="card v" data-play="{&quot;title&quot;:&quot;Talk Isa Rezende&quot;,&quot;kind&quot;:&quot;Evento&quot;,&quot;prod&quot;:&quot;GIOH&quot;,&quot;src&quot;:&quot;media/isa-loop.mp4&quot;,&quot;full&quot;:null,&quot;yt&quot;:null,&quot;sh&quot;:&quot;v&quot;}"><span class="th"><img src="media/isa-poster.jpg" alt="" loading="lazy"><video data-clip="media/isa-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Talk Isa Rezende</span><span class="k">Evento</span><span class="p">Uma produção <b>GIOH</b></span></span></button>
+      <button class="card v" data-play="{&quot;title&quot;:&quot;Casas Bahia&quot;,&quot;kind&quot;:&quot;Publicidade&quot;,&quot;prod&quot;:&quot;VM Filmes&quot;,&quot;src&quot;:&quot;media/casas-loop.mp4&quot;,&quot;full&quot;:&quot;https://bieltrabalho06.myportfolio.com/camapnha-casas-bahia&quot;,&quot;yt&quot;:null,&quot;sh&quot;:&quot;v&quot;}"><span class="th"><img src="media/casas-poster.jpg" alt="" loading="lazy"><video data-clip="media/casas-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Casas Bahia</span><span class="k">Publicidade</span><span class="p">Uma produção <b>VM Filmes</b></span></span></button>
+      <button class="card v" data-play="{&quot;title&quot;:&quot;Bild Vitta Campinas&quot;,&quot;kind&quot;:&quot;Evento corporativo&quot;,&quot;prod&quot;:&quot;VM Filmes&quot;,&quot;src&quot;:&quot;media/bild-loop.mp4&quot;,&quot;full&quot;:&quot;https://bieltrabalho06.myportfolio.com/bild-vitta-sorocaba&quot;,&quot;yt&quot;:null,&quot;sh&quot;:&quot;v&quot;}"><span class="th"><img src="media/bild-poster.jpg" alt="" loading="lazy"><video data-clip="media/bild-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Bild Vitta Campinas</span><span class="k">Evento corporativo</span><span class="p">Uma produção <b>VM Filmes</b></span></span></button>
     </div></div>
   </section>
   <section class="block" id="cortes" aria-label="Cortes de podcast">
     <div class="block-head"><h2 class="combo"><span class="a">Cortes</span><span class="b">de podcast</span></h2>
       <div class="row-nav"><button data-dir="-1" aria-label="Voltar">←</button><button data-dir="1" aria-label="Avançar">→</button></div></div>
     <div class="row-wrap"><div class="row">
-      <button class="card v" data-play="{&quot;title&quot;:&quot;Corte de palestra&quot;,&quot;kind&quot;:&quot;Cortes para redes&quot;,&quot;prod&quot;:&quot;Organick&quot;,&quot;src&quot;:&quot;media/palestra-loop.mp4&quot;,&quot;full&quot;:&quot;https://bieltrabalho06.myportfolio.com/corte-de-palestra&quot;}"><span class="th"><img src="media/palestra-poster.jpg" alt="" loading="lazy"><video data-clip="media/palestra-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Corte de palestra</span><span class="k">Cortes para redes</span><span class="p">Uma produção <b>Organick</b></span></span></button>
-      <button class="card v" data-play="{&quot;title&quot;:&quot;Cortes Keila&quot;,&quot;kind&quot;:&quot;Conteúdo para igrejas&quot;,&quot;prod&quot;:&quot;Hangar 7&quot;,&quot;src&quot;:&quot;media/keila-loop.mp4&quot;,&quot;full&quot;:null}"><span class="th"><img src="media/keila-poster.jpg" alt="" loading="lazy"><video data-clip="media/keila-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Cortes Keila</span><span class="k">Conteúdo para igrejas</span><span class="p">Uma produção <b>Hangar 7</b></span></span></button>
-      <button class="card v" data-play="{&quot;title&quot;:&quot;Dunamis Hangout&quot;,&quot;kind&quot;:&quot;Podcast&quot;,&quot;prod&quot;:&quot;Big Wave&quot;,&quot;src&quot;:&quot;media/namas-loop.mp4&quot;,&quot;full&quot;:null}"><span class="th"><img src="media/namas-poster.jpg" alt="" loading="lazy"><video data-clip="media/namas-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Dunamis Hangout</span><span class="k">Podcast</span><span class="p">Uma produção <b>Big Wave</b></span></span></button>
-      <button class="card f" data-play="{&quot;title&quot;:&quot;Dunamis Hangout&quot;,&quot;kind&quot;:&quot;Podcast&quot;,&quot;prod&quot;:&quot;Big Wave&quot;,&quot;src&quot;:&quot;media/hangout-loop.mp4&quot;,&quot;full&quot;:null}"><span class="th"><img src="media/hangout-poster.jpg" alt="" loading="lazy"><video data-clip="media/hangout-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Dunamis Hangout</span><span class="k">Podcast</span><span class="p">Uma produção <b>Big Wave</b></span></span></button>
-      <button class="card h" data-play="{&quot;title&quot;:&quot;Corte Podcast&quot;,&quot;kind&quot;:&quot;Podcast&quot;,&quot;prod&quot;:&quot;Hangar 7&quot;,&quot;src&quot;:&quot;media/intro-loop.mp4&quot;,&quot;full&quot;:null}"><span class="th"><img src="media/intro-poster.jpg" alt="" loading="lazy"><video data-clip="media/intro-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Corte Podcast</span><span class="k">Podcast</span><span class="p">Uma produção <b>Hangar 7</b></span></span></button>
-      <button class="card v" data-play="{&quot;title&quot;:&quot;Banda de casamento&quot;,&quot;kind&quot;:&quot;Corte para Reels&quot;,&quot;prod&quot;:&quot;Gasales Creates&quot;,&quot;src&quot;:&quot;media/miguel-loop.mp4&quot;,&quot;full&quot;:null}"><span class="th"><img src="media/miguel-poster.jpg" alt="" loading="lazy"><video data-clip="media/miguel-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Banda de casamento</span><span class="k">Corte para Reels</span><span class="p">Uma produção <b>Gasales Creates</b></span></span></button>
+      <button class="card v" data-play="{&quot;title&quot;:&quot;Corte de palestra&quot;,&quot;kind&quot;:&quot;Cortes para redes&quot;,&quot;prod&quot;:&quot;Organick&quot;,&quot;src&quot;:&quot;media/palestra-loop.mp4&quot;,&quot;full&quot;:&quot;https://bieltrabalho06.myportfolio.com/corte-de-palestra&quot;,&quot;yt&quot;:null,&quot;sh&quot;:&quot;v&quot;}"><span class="th"><img src="media/palestra-poster.jpg" alt="" loading="lazy"><video data-clip="media/palestra-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Corte de palestra</span><span class="k">Cortes para redes</span><span class="p">Uma produção <b>Organick</b></span></span></button>
+      <button class="card v" data-play="{&quot;title&quot;:&quot;Cortes Keila&quot;,&quot;kind&quot;:&quot;Conteúdo para igrejas&quot;,&quot;prod&quot;:&quot;Hangar 7&quot;,&quot;src&quot;:&quot;media/keila-loop.mp4&quot;,&quot;full&quot;:null,&quot;yt&quot;:null,&quot;sh&quot;:&quot;v&quot;}"><span class="th"><img src="media/keila-poster.jpg" alt="" loading="lazy"><video data-clip="media/keila-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Cortes Keila</span><span class="k">Conteúdo para igrejas</span><span class="p">Uma produção <b>Hangar 7</b></span></span></button>
+      <button class="card v" data-play="{&quot;title&quot;:&quot;Dunamis Hangout&quot;,&quot;kind&quot;:&quot;Podcast&quot;,&quot;prod&quot;:&quot;Big Wave&quot;,&quot;src&quot;:&quot;media/namas-loop.mp4&quot;,&quot;full&quot;:null,&quot;yt&quot;:null,&quot;sh&quot;:&quot;v&quot;}"><span class="th"><img src="media/namas-poster.jpg" alt="" loading="lazy"><video data-clip="media/namas-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Dunamis Hangout</span><span class="k">Podcast</span><span class="p">Uma produção <b>Big Wave</b></span></span></button>
+      <button class="card f" data-play="{&quot;title&quot;:&quot;Dunamis Hangout&quot;,&quot;kind&quot;:&quot;Podcast&quot;,&quot;prod&quot;:&quot;Big Wave&quot;,&quot;src&quot;:&quot;media/hangout-loop.mp4&quot;,&quot;full&quot;:null,&quot;yt&quot;:null,&quot;sh&quot;:&quot;f&quot;}"><span class="th"><img src="media/hangout-poster.jpg" alt="" loading="lazy"><video data-clip="media/hangout-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Dunamis Hangout</span><span class="k">Podcast</span><span class="p">Uma produção <b>Big Wave</b></span></span></button>
+      <button class="card h" data-play="{&quot;title&quot;:&quot;Corte Podcast&quot;,&quot;kind&quot;:&quot;Podcast&quot;,&quot;prod&quot;:&quot;Hangar 7&quot;,&quot;src&quot;:&quot;media/intro-loop.mp4&quot;,&quot;full&quot;:null,&quot;yt&quot;:&quot;TKlnUumSeuk&quot;,&quot;sh&quot;:&quot;h&quot;}"><span class="th"><img src="media/intro-poster.jpg" alt="" loading="lazy"><video data-clip="media/intro-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Corte Podcast</span><span class="k">Podcast</span><span class="p">Uma produção <b>Hangar 7</b></span></span></button>
+      <button class="card v" data-play="{&quot;title&quot;:&quot;Banda de casamento&quot;,&quot;kind&quot;:&quot;Corte para Reels&quot;,&quot;prod&quot;:&quot;Gasales Creates&quot;,&quot;src&quot;:&quot;media/miguel-loop.mp4&quot;,&quot;full&quot;:null,&quot;yt&quot;:null,&quot;sh&quot;:&quot;v&quot;}"><span class="th"><img src="media/miguel-poster.jpg" alt="" loading="lazy"><video data-clip="media/miguel-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Banda de casamento</span><span class="k">Corte para Reels</span><span class="p">Uma produção <b>Gasales Creates</b></span></span></button>
     </div></div>
   </section>
   <section class="block" id="musica" aria-label="Música e artistas">
     <div class="block-head"><h2 class="combo"><span class="a">Música</span><span class="b">e artistas</span></h2>
       <div class="row-nav"><button data-dir="-1" aria-label="Voltar">←</button><button data-dir="1" aria-label="Avançar">→</button></div></div>
     <div class="row-wrap"><div class="row">
-      <button class="card h" data-play="{&quot;title&quot;:&quot;Evidências&quot;,&quot;kind&quot;:&quot;Sessão ao vivo&quot;,&quot;prod&quot;:&quot;Soundtech&quot;,&quot;src&quot;:&quot;media/evidencias-loop.mp4&quot;,&quot;full&quot;:null}"><span class="th"><img src="media/evidencias-poster.jpg" alt="" loading="lazy"><video data-clip="media/evidencias-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Evidências</span><span class="k">Sessão ao vivo</span><span class="p">Uma produção <b>Soundtech</b></span></span></button>
-      <button class="card h" data-play="{&quot;title&quot;:&quot;Seu Astral&quot;,&quot;kind&quot;:&quot;Sessão ao vivo&quot;,&quot;prod&quot;:&quot;Soundtech&quot;,&quot;src&quot;:&quot;media/astral-loop.mp4&quot;,&quot;full&quot;:null}"><span class="th"><img src="media/astral-poster.jpg" alt="" loading="lazy"><video data-clip="media/astral-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Seu Astral</span><span class="k">Sessão ao vivo</span><span class="p">Uma produção <b>Soundtech</b></span></span></button>
-      <button class="card h" data-play="{&quot;title&quot;:&quot;Como um Anjo&quot;,&quot;kind&quot;:&quot;Sessão ao vivo&quot;,&quot;prod&quot;:&quot;Soundtech&quot;,&quot;src&quot;:&quot;media/anjo-loop.mp4&quot;,&quot;full&quot;:null}"><span class="th"><img src="media/anjo-poster.jpg" alt="" loading="lazy"><video data-clip="media/anjo-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Como um Anjo</span><span class="k">Sessão ao vivo</span><span class="p">Uma produção <b>Soundtech</b></span></span></button>
-      <button class="card h" data-play="{&quot;title&quot;:&quot;Eu Ligo pra Você&quot;,&quot;kind&quot;:&quot;Sessão ao vivo&quot;,&quot;prod&quot;:&quot;Soundtech&quot;,&quot;src&quot;:&quot;media/euligo-loop.mp4&quot;,&quot;full&quot;:null}"><span class="th"><img src="media/euligo-poster.jpg" alt="" loading="lazy"><video data-clip="media/euligo-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Eu Ligo pra Você</span><span class="k">Sessão ao vivo</span><span class="p">Uma produção <b>Soundtech</b></span></span></button>
-      <button class="card v" data-play="{&quot;title&quot;:&quot;Binelli&quot;,&quot;kind&quot;:&quot;Artista&quot;,&quot;prod&quot;:&quot;Soundtech&quot;,&quot;src&quot;:&quot;media/binelli-loop.mp4&quot;,&quot;full&quot;:null}"><span class="th"><img src="media/binelli-poster.jpg" alt="" loading="lazy"><video data-clip="media/binelli-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Binelli</span><span class="k">Artista</span><span class="p">Uma produção <b>Soundtech</b></span></span></button>
-      <button class="card v" data-play="{&quot;title&quot;:&quot;Natan Pioli&quot;,&quot;kind&quot;:&quot;Artista&quot;,&quot;prod&quot;:&quot;Soundtech&quot;,&quot;src&quot;:&quot;media/natan-loop.mp4&quot;,&quot;full&quot;:null}"><span class="th"><img src="media/natan-poster.jpg" alt="" loading="lazy"><video data-clip="media/natan-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Natan Pioli</span><span class="k">Artista</span><span class="p">Uma produção <b>Soundtech</b></span></span></button>
-      <button class="card v" data-play="{&quot;title&quot;:&quot;Guimarães&quot;,&quot;kind&quot;:&quot;Artista&quot;,&quot;prod&quot;:&quot;Soundtech&quot;,&quot;src&quot;:&quot;media/guimaraes-loop.mp4&quot;,&quot;full&quot;:null}"><span class="th"><img src="media/guimaraes-poster.jpg" alt="" loading="lazy"><video data-clip="media/guimaraes-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Guimarães</span><span class="k">Artista</span><span class="p">Uma produção <b>Soundtech</b></span></span></button>
-      <button class="card v" data-play="{&quot;title&quot;:&quot;Bruno e Tiago&quot;,&quot;kind&quot;:&quot;Artista&quot;,&quot;prod&quot;:&quot;Soundtech&quot;,&quot;src&quot;:&quot;media/brunotiago-loop.mp4&quot;,&quot;full&quot;:null}"><span class="th"><img src="media/brunotiago-poster.jpg" alt="" loading="lazy"><video data-clip="media/brunotiago-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Bruno e Tiago</span><span class="k">Artista</span><span class="p">Uma produção <b>Soundtech</b></span></span></button>
+      <button class="card h" data-play="{&quot;title&quot;:&quot;Evidências&quot;,&quot;kind&quot;:&quot;Sessão ao vivo&quot;,&quot;prod&quot;:&quot;Studio 12&quot;,&quot;src&quot;:&quot;media/evidencias-loop.mp4&quot;,&quot;full&quot;:null,&quot;yt&quot;:null,&quot;sh&quot;:&quot;h&quot;}"><span class="th"><img src="media/evidencias-poster.jpg" alt="" loading="lazy"><video data-clip="media/evidencias-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Evidências</span><span class="k">Sessão ao vivo</span><span class="p">Uma produção <b>Studio 12</b></span></span></button>
+      <button class="card h" data-play="{&quot;title&quot;:&quot;Seu Astral&quot;,&quot;kind&quot;:&quot;Sessão ao vivo&quot;,&quot;prod&quot;:&quot;Studio 12&quot;,&quot;src&quot;:&quot;media/astral-loop.mp4&quot;,&quot;full&quot;:null,&quot;yt&quot;:null,&quot;sh&quot;:&quot;h&quot;}"><span class="th"><img src="media/astral-poster.jpg" alt="" loading="lazy"><video data-clip="media/astral-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Seu Astral</span><span class="k">Sessão ao vivo</span><span class="p">Uma produção <b>Studio 12</b></span></span></button>
+      <button class="card h" data-play="{&quot;title&quot;:&quot;Como um Anjo&quot;,&quot;kind&quot;:&quot;Sessão ao vivo&quot;,&quot;prod&quot;:&quot;Studio 12&quot;,&quot;src&quot;:&quot;media/anjo-loop.mp4&quot;,&quot;full&quot;:null,&quot;yt&quot;:null,&quot;sh&quot;:&quot;h&quot;}"><span class="th"><img src="media/anjo-poster.jpg" alt="" loading="lazy"><video data-clip="media/anjo-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Como um Anjo</span><span class="k">Sessão ao vivo</span><span class="p">Uma produção <b>Studio 12</b></span></span></button>
+      <button class="card h" data-play="{&quot;title&quot;:&quot;Eu Ligo pra Você&quot;,&quot;kind&quot;:&quot;Sessão ao vivo&quot;,&quot;prod&quot;:&quot;Studio 12&quot;,&quot;src&quot;:&quot;media/euligo-loop.mp4&quot;,&quot;full&quot;:null,&quot;yt&quot;:null,&quot;sh&quot;:&quot;h&quot;}"><span class="th"><img src="media/euligo-poster.jpg" alt="" loading="lazy"><video data-clip="media/euligo-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Eu Ligo pra Você</span><span class="k">Sessão ao vivo</span><span class="p">Uma produção <b>Studio 12</b></span></span></button>
+      <button class="card v" data-play="{&quot;title&quot;:&quot;Binelli&quot;,&quot;kind&quot;:&quot;Artista&quot;,&quot;prod&quot;:&quot;Studio 12&quot;,&quot;src&quot;:&quot;media/binelli-loop.mp4&quot;,&quot;full&quot;:null,&quot;yt&quot;:null,&quot;sh&quot;:&quot;v&quot;}"><span class="th"><img src="media/binelli-poster.jpg" alt="" loading="lazy"><video data-clip="media/binelli-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Binelli</span><span class="k">Artista</span><span class="p">Uma produção <b>Studio 12</b></span></span></button>
+      <button class="card v" data-play="{&quot;title&quot;:&quot;Natan Pioli&quot;,&quot;kind&quot;:&quot;Artista&quot;,&quot;prod&quot;:&quot;Studio 12&quot;,&quot;src&quot;:&quot;media/natan-loop.mp4&quot;,&quot;full&quot;:null,&quot;yt&quot;:&quot;ZxTTZZNh6jg&quot;,&quot;sh&quot;:&quot;v&quot;}"><span class="th"><img src="media/natan-poster.jpg" alt="" loading="lazy"><video data-clip="media/natan-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Natan Pioli</span><span class="k">Artista</span><span class="p">Uma produção <b>Studio 12</b></span></span></button>
+      <button class="card v" data-play="{&quot;title&quot;:&quot;Guimarães&quot;,&quot;kind&quot;:&quot;Artista&quot;,&quot;prod&quot;:&quot;Studio 12&quot;,&quot;src&quot;:&quot;media/guimaraes-loop.mp4&quot;,&quot;full&quot;:null,&quot;yt&quot;:&quot;PgLaEnoM1GY&quot;,&quot;sh&quot;:&quot;v&quot;}"><span class="th"><img src="media/guimaraes-poster.jpg" alt="" loading="lazy"><video data-clip="media/guimaraes-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Guimarães</span><span class="k">Artista</span><span class="p">Uma produção <b>Studio 12</b></span></span></button>
+      <button class="card v" data-play="{&quot;title&quot;:&quot;Bruno e Tiago&quot;,&quot;kind&quot;:&quot;Artista&quot;,&quot;prod&quot;:&quot;Studio 12&quot;,&quot;src&quot;:&quot;media/brunotiago-loop.mp4&quot;,&quot;full&quot;:null,&quot;yt&quot;:null,&quot;sh&quot;:&quot;v&quot;}"><span class="th"><img src="media/brunotiago-poster.jpg" alt="" loading="lazy"><video data-clip="media/brunotiago-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Bruno e Tiago</span><span class="k">Artista</span><span class="p">Uma produção <b>Studio 12</b></span></span></button>
     </div></div>
   </section>
   <section class="block" id="eventos" aria-label="Mais eventos">
     <div class="block-head"><h2 class="combo"><span class="a">Mais</span><span class="b">eventos</span></h2>
       <div class="row-nav"><button data-dir="-1" aria-label="Voltar">←</button><button data-dir="1" aria-label="Avançar">→</button></div></div>
     <div class="row-wrap"><div class="row">
-      <button class="card v" data-play="{&quot;title&quot;:&quot;Faici&quot;,&quot;kind&quot;:&quot;Aftermovie&quot;,&quot;prod&quot;:&quot;Soundtech&quot;,&quot;src&quot;:&quot;media/faici-loop.mp4&quot;,&quot;full&quot;:null}"><span class="th"><img src="media/faici-poster.jpg" alt="" loading="lazy"><video data-clip="media/faici-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Faici</span><span class="k">Aftermovie</span><span class="p">Uma produção <b>Soundtech</b></span></span></button>
-      <button class="card v" data-play="{&quot;title&quot;:&quot;Church Highlights&quot;,&quot;kind&quot;:&quot;Conteúdo para igrejas&quot;,&quot;prod&quot;:&quot;Hangar 7&quot;,&quot;src&quot;:&quot;media/church-loop.mp4&quot;,&quot;full&quot;:&quot;https://bieltrabalho06.myportfolio.com/church-highlights&quot;}"><span class="th"><img src="media/church-poster.jpg" alt="" loading="lazy"><video data-clip="media/church-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Church Highlights</span><span class="k">Conteúdo para igrejas</span><span class="p">Uma produção <b>Hangar 7</b></span></span></button>
+      <button class="card h" data-play="{&quot;title&quot;:&quot;Recap IMEV 2025&quot;,&quot;kind&quot;:&quot;Same day&quot;,&quot;prod&quot;:&quot;Organick&quot;,&quot;src&quot;:&quot;media/imev-loop.mp4&quot;,&quot;full&quot;:&quot;https://bieltrabalho06.myportfolio.com/aula&quot;,&quot;yt&quot;:null,&quot;sh&quot;:&quot;h&quot;}"><span class="th"><img src="media/imev-poster.jpg" alt="" loading="lazy"><video data-clip="media/imev-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Recap IMEV 2025</span><span class="k">Same day</span><span class="p">Uma produção <b>Organick</b></span></span></button>
+      <button class="card v" data-play="{&quot;title&quot;:&quot;The Send 2026&quot;,&quot;kind&quot;:&quot;Cobertura de evento&quot;,&quot;prod&quot;:&quot;Big Wave&quot;,&quot;src&quot;:&quot;media/send-loop.mp4&quot;,&quot;full&quot;:&quot;https://bieltrabalho06.myportfolio.com/the-send-2026&quot;,&quot;yt&quot;:null,&quot;sh&quot;:&quot;v&quot;}"><span class="th"><img src="media/send-poster.jpg" alt="" loading="lazy"><video data-clip="media/send-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">The Send 2026</span><span class="k">Cobertura de evento</span><span class="p">Uma produção <b>Big Wave</b></span></span></button>
+      <button class="card v" data-play="{&quot;title&quot;:&quot;Faici&quot;,&quot;kind&quot;:&quot;Aftermovie&quot;,&quot;prod&quot;:&quot;Studio 12&quot;,&quot;src&quot;:&quot;media/faici-loop.mp4&quot;,&quot;full&quot;:null,&quot;yt&quot;:null,&quot;sh&quot;:&quot;v&quot;}"><span class="th"><img src="media/faici-poster.jpg" alt="" loading="lazy"><video data-clip="media/faici-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Faici</span><span class="k">Aftermovie</span><span class="p">Uma produção <b>Studio 12</b></span></span></button>
+      <button class="card v" data-play="{&quot;title&quot;:&quot;Church Highlights&quot;,&quot;kind&quot;:&quot;Conteúdo para igrejas&quot;,&quot;prod&quot;:&quot;Hangar 7&quot;,&quot;src&quot;:&quot;media/church-loop.mp4&quot;,&quot;full&quot;:&quot;https://bieltrabalho06.myportfolio.com/church-highlights&quot;,&quot;yt&quot;:null,&quot;sh&quot;:&quot;v&quot;}"><span class="th"><img src="media/church-poster.jpg" alt="" loading="lazy"><video data-clip="media/church-loop.mp4" muted loop playsinline preload="none"></video></span><span class="cap"><span class="t">Church Highlights</span><span class="k">Conteúdo para igrejas</span><span class="p">Uma produção <b>Hangar 7</b></span></span></button>
     </div></div>
+  </section>
+  <section class="logos" aria-label="Empresas atendidas">
+    <div class="logos-head"><h2 class="combo"><span class="a">Marcas e</span><span class="b">parceiros</span></h2></div>
+    <div class="marquee"><ul><li><img src="img/logos/mundial.png" alt="Mundial Fogos" loading="lazy" style="--lh:40px"></li><li><img src="img/logos/hangar7.png" alt="Hangar 7" loading="lazy" style="--lh:24px"></li><li><img src="img/logos/gioh.png" alt="GIOH" loading="lazy" style="--lh:42px"></li><li><img src="img/logos/studio12.png" alt="Studio 12" loading="lazy" style="--lh:36px"></li><li><img src="img/logos/organick.png" alt="Organick" loading="lazy" style="--lh:54px"></li><li><img src="img/logos/zion.png" alt="Zion Films" loading="lazy" style="--lh:30px"></li></ul><ul aria-hidden="true"><li><img src="img/logos/mundial.png" alt="Mundial Fogos" loading="lazy" style="--lh:40px"></li><li><img src="img/logos/hangar7.png" alt="Hangar 7" loading="lazy" style="--lh:24px"></li><li><img src="img/logos/gioh.png" alt="GIOH" loading="lazy" style="--lh:42px"></li><li><img src="img/logos/studio12.png" alt="Studio 12" loading="lazy" style="--lh:36px"></li><li><img src="img/logos/organick.png" alt="Organick" loading="lazy" style="--lh:54px"></li><li><img src="img/logos/zion.png" alt="Zion Films" loading="lazy" style="--lh:30px"></li></ul></div>
   </section>
 
   <section class="about" id="sobre" aria-labelledby="about-h">
@@ -417,7 +407,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
       <div>
         <h2 class="combo" id="about-h"><span class="a">Prazer,</span><span class="b">Gabriel</span></h2>
         <p>Sou de São Paulo e trabalho com captação, edição e transmissão ao vivo. Pela Gasales Creates, atendo empresas, eventos, igrejas e artistas.</p>
-        <p>Também faço parte de produções de produtoras como GIOH, VM Filmes, Big Wave, Organick e Soundtech, em projetos que vão de evento corporativo a conferência e show.</p>
+        <p>Também faço parte de produções de produtoras como GIOH, VM Filmes, Big Wave, Organick e Studio 12, em projetos que vão de evento corporativo a conferência e show.</p>
         <p>Acompanho o projeto do começo ao fim: entendo o que o cliente precisa, planejo a captação e entrego o vídeo pronto para onde ele vai ser visto, seja telão, Instagram ou YouTube.</p>
         <p>Hoje faço aftermovies, same day edits, institucionais, cortes de podcast, conteúdo para igrejas e vídeos para artistas.</p>
       </div>
@@ -448,7 +438,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbTitle">
   <div class="lb-top"><h3 class="combo" id="lbTitle"><span class="a"></span><span class="b"></span></h3><button class="lb-close" id="lbClose">Fechar</button></div>
-  <video id="lbVid" controls playsinline></video>
+  <div class="lb-stage"><video id="lbVid" controls playsinline></video><div class="lb-yt" id="lbYt" hidden></div></div>
   <div class="lb-foot small"><span id="lbProd">Prévia</span><a id="lbFull" href="#" target="_blank" rel="noopener" hidden>Ver completo ↗</a></div>
 </div>
 
@@ -469,15 +459,25 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   menu.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => setMenu(false)));
 
   // player
-  const lb = $('#lb'), lv = $('#lbVid'), lf = $('#lbFull');
+  const lb = $('#lb'), lv = $('#lbVid'), ly = $('#lbYt'), lf = $('#lbFull');
   function openLb(d) {
     $('#lbTitle .a').textContent = d.title; $('#lbTitle .b').textContent = d.kind || '';
-    $('#lbProd').textContent = d.prod ? `Prévia · Uma produção ${d.prod}` : 'Prévia';
-    lv.src = d.src; lv.muted = false; lv.play().catch(() => {});
-    if (d.full) { lf.href = d.full; lf.hidden = false; } else lf.hidden = true;
+    const by = d.prod ? `Uma produção ${d.prod}` : '';
+    if (d.yt) {
+      $('#lbProd').textContent = by;
+      lv.hidden = true; ly.hidden = false;
+      ly.style.setProperty('--ar', d.sh === 'v' ? 9 / 16 : d.sh === 'f' ? 1 : 16 / 9);
+      ly.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${d.yt}?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="${d.title.replace(/"/g, '')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+      lf.href = 'https://youtu.be/' + d.yt; lf.textContent = 'Abrir no YouTube ↗'; lf.hidden = false;
+    } else {
+      $('#lbProd').textContent = by ? 'Prévia · ' + by : 'Prévia';
+      ly.hidden = true; ly.innerHTML = ''; lv.hidden = false;
+      lv.src = d.src; lv.muted = false; lv.play().catch(() => {});
+      if (d.full) { lf.href = d.full; lf.textContent = 'Ver completo ↗'; lf.hidden = false; } else lf.hidden = true;
+    }
     lb.hidden = false; $('#lbClose').focus();
   }
-  function closeLb() { lv.pause(); lv.removeAttribute('src'); lv.load(); lb.hidden = true; }
+  function closeLb() { lv.pause(); lv.removeAttribute('src'); lv.load(); ly.innerHTML = ''; lb.hidden = true; }
   $('#lbClose').onclick = closeLb;
   addEventListener('keydown', e => { if (e.key === 'Escape') { closeLb(); setMenu(false); } });
   $$('[data-play]').forEach(el => el.addEventListener('click', () => openLb(JSON.parse(el.dataset.play))));
